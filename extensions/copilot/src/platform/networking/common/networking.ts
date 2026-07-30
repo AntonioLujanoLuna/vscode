@@ -336,6 +336,12 @@ export interface IChatEndpoint extends IEndpoint {
 	readonly supportsContextEditing?: boolean;
 	readonly supportsToolCalls: boolean;
 	readonly supportsVision: boolean;
+	/**
+	 * MIME types of non-image files (e.g. `application/pdf`) this endpoint's model can accept as
+	 * input, when explicitly declared by the model/provider. Read by `modelSupportsPDFDocuments`
+	 * in `chatModelCapabilities.ts`, which falls back to family-based heuristics when unset.
+	 */
+	readonly fileInputMimeTypes?: readonly string[];
 	readonly supportsPrediction: boolean;
 	readonly supportedEditTools?: readonly EndpointEditToolName[];
 	readonly showInModelPicker: boolean;

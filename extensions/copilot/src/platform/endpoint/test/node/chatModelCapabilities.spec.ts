@@ -39,6 +39,19 @@ describe('modelSupportsPDFDocuments', () => {
 		expect(modelSupportsPDFDocuments(fakeModel('gemini-2.0-flash'))).toBe(false);
 		expect(modelSupportsPDFDocuments(fakeModel('o4-mini'))).toBe(false);
 	});
+
+	test('explicit fileInputMimeTypes overrides family-based heuristics', () => {
+		const supported = { family: 'gemini-2.0-flash', model: 'gemini-2.0-flash', fileInputMimeTypes: ['application/pdf'] } as unknown as IChatEndpoint;
+		expect(modelSupportsPDFDocuments(supported)).toBe(true);
+
+		const unsupported = { family: 'claude-4-sonnet', model: 'claude-4-sonnet', fileInputMimeTypes: ['image/png'] } as unknown as IChatEndpoint;
+		expect(modelSupportsPDFDocuments(unsupported)).toBe(false);
+	});
+
+	test('falls back to family-based heuristics when fileInputMimeTypes is undefined', () => {
+		const model = { family: 'claude-4-sonnet', model: 'claude-4-sonnet', fileInputMimeTypes: undefined } as unknown as IChatEndpoint;
+		expect(modelSupportsPDFDocuments(model)).toBe(true);
+	});
 });
 
 describe('Kimi edit tool capabilities', () => {

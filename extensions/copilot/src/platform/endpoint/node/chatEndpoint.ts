@@ -165,6 +165,7 @@ export class ChatEndpoint implements IChatEndpoint {
 	public readonly isFallback: boolean;
 	public readonly supportsToolCalls: boolean;
 	public readonly supportsVision: boolean;
+	public readonly fileInputMimeTypes?: readonly string[];
 	public readonly supportsPrediction: boolean;
 	public readonly supportsAdaptiveThinking?: boolean;
 	public readonly minThinkingBudget?: number;
@@ -221,6 +222,7 @@ export class ChatEndpoint implements IChatEndpoint {
 		this.isFallback = modelMetadata.is_chat_fallback;
 		this.supportsToolCalls = !!modelMetadata.capabilities.supports.tool_calls;
 		this.supportsVision = !!modelMetadata.capabilities.supports.vision;
+		this.fileInputMimeTypes = modelMetadata.capabilities.supports.file_input_mime_types;
 		this.supportsPrediction = !!modelMetadata.capabilities.supports.prediction;
 		this.supportsAdaptiveThinking = modelMetadata.capabilities.supports.adaptive_thinking;
 		this.minThinkingBudget = modelMetadata.capabilities.supports.min_thinking_budget;

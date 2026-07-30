@@ -97,6 +97,13 @@ interface _CustomEndpointModelConfig {
 	contextWindow?: number;
 	toolCalling: boolean;
 	vision: boolean;
+	/**
+	 * MIME types of non-image files (e.g. `application/pdf`) this model can accept as input,
+	 * advertised independently of `vision`. Only honored for the Responses and Messages APIs —
+	 * the Chat Completions API has no document content-part concept, so this is disabled there
+	 * regardless of what's configured (see `createOpenAIEndPoint` below).
+	 */
+	fileInputMimeTypes?: readonly string[];
 	thinking?: boolean;
 	streaming?: boolean;
 	editTools?: EndpointEditToolName[];
@@ -159,6 +166,9 @@ export class CustomEndpointBYOKModelProvider extends AbstractOpenAICompatibleLMP
 			contextWindow: modelConfiguration?.contextWindow,
 			toolCalling: !!model.capabilities?.toolCalling || false,
 			vision: !!model.capabilities?.imageInput || false,
+			// The Chat Completions API has no document content-part concept, so PDF/file input
+			// is never honored there even if the user configured `fileInputMimeTypes`.
+			fileInputMimeTypes: apiType === 'chat-completions' ? [] : modelConfiguration?.fileInputMimeTypes,
 			name: model.name,
 			url,
 			thinking: modelConfiguration?.thinking ?? false,

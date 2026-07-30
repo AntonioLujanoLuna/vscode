@@ -62,6 +62,13 @@ export interface BYOKModelCapabilities {
 	contextWindow?: number;
 	toolCalling: boolean;
 	vision: boolean;
+	/**
+	 * MIME types of non-image files (e.g. `application/pdf`) this model can accept as input.
+	 * Lets a custom/BYOK model advertise support for a file type independently of its `vision`
+	 * capability and without relying on family-name based heuristics
+	 * (see `modelSupportsPDFDocuments` in `chatModelCapabilities.ts`).
+	 */
+	fileInputMimeTypes?: readonly string[];
 	thinking?: boolean;
 	adaptiveThinking?: boolean;
 	streaming?: boolean;
@@ -154,6 +161,7 @@ export function resolveModelInfo(modelId: string, providerName: string, knownMod
 				streaming: knownModelInfo?.streaming ?? true,
 				tool_calls: !!knownModelInfo?.toolCalling,
 				vision: !!knownModelInfo?.vision,
+				file_input_mime_types: knownModelInfo?.fileInputMimeTypes,
 				thinking: !!knownModelInfo?.thinking,
 				adaptive_thinking: !!knownModelInfo?.adaptiveThinking,
 				reasoning_effort: knownModelInfo?.supportsReasoningEffort
@@ -207,6 +215,7 @@ export function byokKnownModelToAPIInfo(providerName: string, id: string, capabi
 			toolCalling: capabilities.toolCalling,
 			imageInput: capabilities.vision,
 			editTools: capabilities.editTools,
+			...(capabilities.fileInputMimeTypes !== undefined ? { fileInputMimeTypes: capabilities.fileInputMimeTypes } : {}),
 		},
 	};
 }

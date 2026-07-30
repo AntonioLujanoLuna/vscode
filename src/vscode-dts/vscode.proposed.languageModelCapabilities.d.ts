@@ -22,6 +22,13 @@ declare module 'vscode' {
 			readonly supportsImageToText: boolean;
 
 			/**
+			 * The MIME types of non-image files the model can accept as input (e.g. `application/pdf`).
+			 * When present, this takes precedence over any built-in, family-based heuristics used to
+			 * decide whether a given file type (such as PDF) can be sent to the model.
+			 */
+			readonly fileInputMimeTypes?: readonly string[];
+
+			/**
 			 * The tools the model prefers for making file edits. See {@link LanguageModelChatCapabilities.editTools}.
 			 */
 			readonly editToolsHint?: readonly string[];

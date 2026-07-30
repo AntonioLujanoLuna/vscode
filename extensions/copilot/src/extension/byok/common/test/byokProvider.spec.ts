@@ -44,6 +44,21 @@ describe('byokKnownModelToAPIInfo', () => {
 		expect(info.capabilities.editTools).toBeUndefined();
 	});
 
+	it('forwards fileInputMimeTypes into capabilities so PDF support can be advertised independently of vision', () => {
+		const info = byokKnownModelToAPIInfo('TestProvider', 'm1', {
+			...baseCapabilities,
+			fileInputMimeTypes: ['application/pdf'],
+		});
+
+		expect(info.capabilities.fileInputMimeTypes).toEqual(['application/pdf']);
+	});
+
+	it('omits fileInputMimeTypes when not configured', () => {
+		const info = byokKnownModelToAPIInfo('TestProvider', 'm1', baseCapabilities);
+
+		expect(info.capabilities.fileInputMimeTypes).toBeUndefined();
+	});
+
 	it('derives maxInputTokens from contextWindow when maxInputTokens is omitted', () => {
 		// The value surfaced here becomes `model.maxInputTokens`, which the custom
 		// endpoint/OAI/azure providers read when building the endpoint.
@@ -85,6 +100,21 @@ describe('resolveModelInfo', () => {
 
 		expect(info.capabilities.supports.reasoning_effort).toBeUndefined();
 		expect(info.reasoningEffortFormat).toBeUndefined();
+	});
+
+	it('propagates fileInputMimeTypes from BYOK capabilities into chat-endpoint inputs', () => {
+		const info = resolveModelInfo('m1', 'TestProvider', undefined, {
+			...baseCapabilities,
+			fileInputMimeTypes: ['application/pdf'],
+		});
+
+		expect(info.capabilities.supports.file_input_mime_types).toEqual(['application/pdf']);
+	});
+
+	it('omits file_input_mime_types when the model does not declare it', () => {
+		const info = resolveModelInfo('m1', 'TestProvider', undefined, baseCapabilities);
+
+		expect(info.capabilities.supports.file_input_mime_types).toBeUndefined();
 	});
 
 	it('propagates configured model options into chat-endpoint inputs', () => {

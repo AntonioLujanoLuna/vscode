@@ -193,7 +193,7 @@ export class ExtHostLanguageModels implements ExtHostLanguageModelsShape {
 					accountLabel: typeof m.requiresAuthorization === 'object' ? m.requiresAuthorization.label : undefined
 				};
 			}
-			if (m.capabilities.editTools) {
+			if (m.capabilities.editTools || m.capabilities.fileInputMimeTypes) {
 				checkProposedApiEnabled(data.extension, 'chatProvider');
 			}
 
@@ -250,7 +250,8 @@ export class ExtHostLanguageModels implements ExtHostLanguageModelsShape {
 						vision: m.capabilities.imageInput,
 						editTools: m.capabilities.editTools,
 						toolCalling: !!m.capabilities.toolCalling,
-						agentMode: !!m.capabilities.toolCalling
+						agentMode: !!m.capabilities.toolCalling,
+						fileInputMimeTypes: m.capabilities.fileInputMimeTypes,
 					} : undefined,
 				},
 				identifier: this.toModelIdentifier(vendor, options.group, m.id)
@@ -464,6 +465,7 @@ export class ExtHostLanguageModels implements ExtHostLanguageModelsShape {
 				supportsImageToText: model.metadata.capabilities?.vision ?? false,
 				supportsToolCalling: !!model.metadata.capabilities?.toolCalling,
 				editToolsHint: model.metadata.capabilities?.editTools,
+				fileInputMimeTypes: model.metadata.capabilities?.fileInputMimeTypes,
 			},
 			maxInputTokens: model.metadata.maxInputTokens,
 			countTokens(text, token) {

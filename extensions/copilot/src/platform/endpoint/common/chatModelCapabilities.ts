@@ -320,9 +320,14 @@ export function modelCanUseImageURL(model: LanguageModelChat | IChatEndpoint): b
 }
 
 /**
- * The model supports native PDF document processing via document content parts.
+ * The model provider accepts PDF document content parts, either natively or via preprocessing.
  */
 export function modelSupportsPDFDocuments(model: LanguageModelChat | IChatEndpoint): boolean {
+	const fileInputMimeTypes = 'capabilities' in model ? model.capabilities.fileInputMimeTypes : model.fileInputMimeTypes;
+	if (fileInputMimeTypes !== undefined) {
+		return fileInputMimeTypes.includes('application/pdf');
+	}
+
 	return isAnthropicFamily(model) || isGpt5PlusFamily(model) || isGpt56(model);
 }
 

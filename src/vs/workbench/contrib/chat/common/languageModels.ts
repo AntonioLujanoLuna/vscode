@@ -281,6 +281,7 @@ export interface ILanguageModelChatMetadata {
 		readonly toolCalling?: boolean;
 		readonly agentMode?: boolean;
 		readonly editTools?: ReadonlyArray<string>;
+		readonly fileInputMimeTypes?: ReadonlyArray<string>;
 	};
 	/**
 	 * When set, this model is only shown in the model picker for the specified chat session type.

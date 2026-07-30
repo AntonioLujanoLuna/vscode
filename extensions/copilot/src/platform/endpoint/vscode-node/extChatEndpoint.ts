@@ -108,6 +108,10 @@ export class ExtensionContributedChatEndpoint implements IChatEndpoint {
 		return this.languageModel?.capabilities?.supportsImageToText ?? false;
 	}
 
+	get fileInputMimeTypes(): readonly string[] | undefined {
+		return this.languageModel?.capabilities?.fileInputMimeTypes;
+	}
+
 	get supportsPrediction(): boolean {
 		return false;
 	}

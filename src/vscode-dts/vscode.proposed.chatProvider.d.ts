@@ -124,6 +124,13 @@ declare module 'vscode' {
 		 * tools will be made available to the model.
 		 */
 		readonly editTools?: string[];
+
+		/**
+		 * The MIME types of non-image files the model can accept as input, e.g. `['application/pdf']`.
+		 * Lets a provider advertise support for a file type (such as PDF) independently of its
+		 * `imageInput` capability and without relying on family-name based heuristics.
+		 */
+		readonly fileInputMimeTypes?: readonly string[];
 	}
 
 	export type LanguageModelResponsePart2 = LanguageModelResponsePart | LanguageModelDataPart | LanguageModelThinkingPart;

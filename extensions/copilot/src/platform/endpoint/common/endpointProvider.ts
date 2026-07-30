@@ -53,6 +53,12 @@ export type IChatModelCapabilities = {
 		// Whether or not the model supports streaming, if not explicitly true we will try to parse the response as not streamed
 		streaming: boolean | undefined;
 		vision?: boolean;
+		/**
+		 * MIME types of non-image files (e.g. `application/pdf`) the model can accept as
+		 * input. When set, this takes precedence over family-based heuristics for deciding
+		 * whether a given file type can be sent to the model.
+		 */
+		file_input_mime_types?: readonly string[];
 		prediction?: boolean;
 		thinking?: boolean;
 		adaptive_thinking?: boolean;

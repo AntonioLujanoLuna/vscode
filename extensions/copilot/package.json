@@ -2104,6 +2104,13 @@
                     "type": "boolean",
                     "description": "Whether the model supports vision capabilities"
                   },
+                  "fileInputMimeTypes": {
+                    "type": "array",
+                    "markdownDescription": "MIME types of non-image files the model can accept as input, e.g. `[\"application/pdf\"]`. Lets the model advertise PDF/file support independently of `vision`, without needing a `chat.modelCapabilityOverrides` family override. Only honored for the Responses and Messages APIs — the Chat Completions API has no document content-part concept.",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
                   "maxInputTokens": {
                     "type": "number",
                     "markdownDescription": "Maximum number of input (prompt) tokens supported by the model. Optional when `contextWindow` is set, in which case it is derived as `contextWindow - maxOutputTokens`."
